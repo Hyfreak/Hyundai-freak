@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Vodič za ažuriranje navigacije i infotainment sistema u Hyundai vozilima sa ccNC navigacijom.">
+  <title>Ažuriranje ccNC navigacije | Hyundai Freak</title>
+  <style>
+    :root {
+      --navy: #102b46;
+      --blue: #176aa7;
+      --pale: #eaf4fb;
+      --bg: #f5f8fb;
+      --text: #26394a;
+      --muted: #607284;
+      --border: #dce6ee;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.7 system-ui, Arial, sans-serif;
+    }
+    .wrap { width: min(1000px, calc(100% - 36px)); margin: auto; }
+    a { color: var(--blue); }
+    a:focus-visible {
+      outline: 3px solid #f4ad3d;
+      outline-offset: 3px;
+    }
+    header { background: white; border-bottom: 1px solid var(--border); }
+    .header-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      color: var(--navy);
+      font-size: 1.25rem;
+      font-weight: 850;
+      text-decoration: none;
+    }
+    .brand span { color: var(--blue); }
+    nav { display: flex; flex-wrap: wrap; gap: 18px; }
+    nav a { color: var(--text); text-decoration: none; font-weight: 600; }
+    nav a:hover { color: var(--blue); }
+
+    .hero {
+      padding: 72px 0;
+      color: white;
+      background: linear-gradient(120deg, #102b46, #204d70);
+    }
+    .eyebrow {
+      margin: 0 0 12px;
+      color: #b2ddfa;
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    h1, h2 { line-height: 1.2; }
+    h1 {
+      max-width: 780px;
+      margin: 0 0 18px;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+    }
+    .hero p:last-child { max-width: 720px; color: #e0edf6; }
+    .intro { padding: 46px 0 24px; }
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .box, .step {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    .box { padding: 24px; }
+    .box h2 { margin: 0 0 10px; color: var(--navy); font-size: 1.3rem; }
+    .box p, .box ul { margin-bottom: 0; }
+
+    .steps { padding: 18px 0 70px; }
+    .step {
+      margin-top: 22px;
+      padding: clamp(22px, 4vw, 38px);
+      scroll-margin-top: 20px;
+    }
+    .step-number {
+      margin: 0 0 8px;
+      color: var(--blue);
+      font-size: .8rem;
+      font-weight: 850;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .step h2 {
+      margin: 0 0 16px;
+      color: var(--navy);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+    }
+    .step ol { padding-left: 23px; }
+    .step li { margin: 10px 0; }
+    figure { margin: 24px 0 4px; }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    figcaption { margin-top: 8px; color: var(--muted); font-size: .9rem; }
+    .note {
+      margin-top: 20px;
+      padding: 15px 18px;
+      border-left: 4px solid var(--blue);
+      border-radius: 0 8px 8px 0;
+      background: var(--pale);
+    }
+    .warning { border-left-color: #c57916; background: #fff5e8; }
+    .back { margin-top: 28px; }
+    footer {
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    @media (max-width: 700px) {
+      .header-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 16px 0;
+        gap: 8px;
+      }
+      .facts { grid-template-columns: 1fr; }
+      .hero { padding: 54px 0; }
+      nav { gap: 8px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">HYUNDAI <span>FREAK</span></a>
+      <nav aria-label="Glavni meni">
+        <a href="index.html">Početna</a>
+        <a href="#korak-1">Početak vodiča</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Vodič za navigaciju · 7 koraka</p>
+        <h1>Kako ažurirati ccNC navigaciju</h1>
+        <p>
+          Od provere dostupnog softvera i pripreme USB memorije
+          do instalacije ažuriranja u vozilu.
+        </p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <section class="intro" aria-label="Pre početka">
+        <div class="facts">
+          <div class="box">
+            <h2>Za koja vozila važi?</h2>
+            <p>Za Hyundai vozila sa ugrađenom ccNC navigacijom.
+              Pre preuzimanja proverite softver za svoje konkretno vozilo.</p>
+          </div>
+          <div class="box">
+            <h2>Šta je potrebno?</h2>
+            <ul>
+              <li>Računar sa internet vezom.</li>
+              <li>USB memorija od najmanje 64 GB, formatirana kao exFAT.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <div class="steps">
+        <article class="step" id="korak-1">
+          <p class="step-number">Korak 1 od 7</p>
+          <h2>Proverite dostupnost ažuriranja</h2>
+          <ol>
+            <li>Otvorite <a href="https://update.hyundai.com/EU/EN/search">Hyundai Navigation Update portal</a>.</li>
+            <li>Izaberite <strong>Search by VIN</strong> ili
+              <strong>Search by Vehicle Type</strong>.</li>
+          </ol>
+          <p class="note">Brošura preporučuje pretragu po VIN-u radi preciznijeg izbora softvera.</p>
+          <figure>
+            <img src="slike/navigacija/portal.jpg"
+                 alt="Portal za ažuriranje navigacije sa izborom pretrage po VIN-u ili modelu"
+                 loading="lazy">
+            <figcaption>Primer početnog ekrana portala. Njegov izgled može se promeniti.</figcaption>
+          </figure>
+        </article>
+
+        <article class="step" id="korak-2">
+          <p class="step-number">Korak 2 od 7</p>
+          <h2>Identifikujte vozilo putem VIN-a</h2>
+          <ol>
+            <li>Unesite VIN svog vozila i izaberite <strong>Search</strong>.</li>
+            <li>Kada se prikažu informacije o dostupnoj verziji softvera,
+              izaberite <strong>Download</strong>.</li>
+          </ol>
+          <figure>
+            <img src="slike/navigacija/vin.jpg"
+                 alt="Prozor za pretragu vozila unosom VIN-a, sa prekrivenim primerima brojeva"
+                 loading="lazy">
+            <figcaption>Unos VIN-a. Na ovoj slici primeri VIN brojeva treba da budu prekriveni.</figcaption>
+          </figure>
+          <figure>
+            <img src="slike/navigacija/softver.jpg"
+                 alt="Primer pronađenog softvera za vozilo i dugmeta Download"
+                 loading="lazy">
+            <figcaption>Primer rezultata. Prikazani model i verzija softvera nisu uputstvo šta drugi korisnik treba da preuzme.</figcaption>
+          </figure>
+        </article>
+
+        <article class="step" id="korak-3">
+          <p class="step-number">Korak 3 od 7</p>
+          <h2>Preuzmite i pripremite softver</h2>
+          <ol>
+            <li>Preuzmite i instalirajte program <strong>Navigation Updater</strong>,
+              ako portal to zatraži.</li>
+            <li>U programu proverite da li je izabrano odgovarajuće vozilo
+              i potvrdite izbor dugmetom <strong>OK</strong>.</li>
+            <li>Pratite program dok ne preuzme i pripremi softver na USB memoriji.</li>
+          </ol>
+          <figure>
+            <img src="slike/navigacija/updater.jpg"
+                 alt="Obaveštenje da je potrebno instalirati Navigation Updater"
+                 loading="lazy">
+            <figcaption>Primer obaveštenja o programu Navigation Updater.</figcaption>
+          </figure>
+          <figure>
+            <img src="slike/navigacija/izbor-vozila.jpg"
+                 alt="Izbor modela vozila u programu Navigation Updater"
+                 loading="lazy">
+            <figcaption>Pre potvrde proverite da li je izabran odgovarajući model.</figcaption>
+          </figure>
+        </article>
+
+        <article class="step" id="korak-4">
+          <p class="step-number">Korak 4 od 7</p>
+          <h2>Podesite USB priključak na prenos podataka</h2>
+          <p>
+            Ako vozilo ima dugme za izbor režima pored USB priključka,
+            pre umetanja memorije izaberite <strong>Prenos podataka
+            (Data Transfer)</strong>, a ne režim namenjen samo punjenju.
+          </p>
+          <p class="note">
+            Prema brošuri, na prikazanom priključku donja žuta lampica
+            označava prenos podataka, a gornja svetloplava režim punjenja.
+            Raspored proverite na svom vozilu.
+          </p>
+          <p>
+            Poruka <strong>„No supported files available“</strong> može se
+            kratko pojaviti nakon umetanja USB-a. Brošura navodi da to samo
+            po sebi nije greška i da zatim treba sačekati da sistem ponudi ažuriranje.
+          </p>
+        </article>
+
+        <article class="step" id="korak-5">
+          <p class="step-number">Korak 5 od 7</p>
+          <h2>Pokrenite ažuriranje u vozilu</h2>
+          <ol>
+            <li>Umetnite USB sa pripremljenim softverom i sačekajte prozor za ažuriranje.</li>
+            <li>Izaberite <strong>Početak</strong>.</li>
+            <li>Napredak možete proveriti u meniju
+              <strong>Podešavanja → Opšte → Informacije o softveru / Ažuriranje</strong>.</li>
+          </ol>
+          <p class="note warning"><strong>Važno:</strong> Ne vadite USB dok se postupak potpuno ne završi.</p>
+          <figure>
+            <img src="slike/navigacija/pocetak.png"
+                 alt="Ekran vozila sa opcijom Početak za pokretanje ažuriranja"
+                 loading="lazy">
+            <figcaption>Pokretanje ažuriranja na ekranu vozila.</figcaption>
+          </figure>
+          <figure>
+            <img src="slike/navigacija/napredak.png"
+                 alt="Prikaz napretka ažuriranja na ekranu vozila"
+                 loading="lazy">
+            <figcaption>Primer prikaza napretka ažuriranja.</figcaption>
+          </figure>
+        </article>
+
+        <article class="step" id="korak-6">
+          <p class="step-number">Korak 6 od 7</p>
+          <h2>Izaberite opciju završne instalacije</h2>
+          <p>
+            Kada sistem ponudi završnu instalaciju, možete izabrati
+            <strong>Ažuriraj sada</strong> ili opciju ažuriranja nakon
+            isključivanja vozila.
+          </p>
+          <p class="note warning">
+            Ako izaberete <strong>Ažuriraj sada</strong>, brošura navodi da
+            vozilo mora ostati uključeno dok se instalacija ne završi.
+            Ne uklanjajte USB tokom postupka.
+          </p>
+          <figure>
+            <img src="slike/navigacija/opcije.png"
+                 alt="Ekran vozila sa opcijama Ažuriraj sada i Ažuriranje nakon isključivanja vozila"
+                 loading="lazy">
+            <figcaption>Dve opcije završne instalacije prikazane u vodiču.</figcaption>
+          </figure>
+        </article>
+
+        <article class="step" id="korak-7">
+          <p class="step-number">Korak 7 od 7</p>
+          <h2>Ažuriranje nakon isključivanja vozila</h2>
+          <p>
+            Ako ne želite da čekate u vozilu, izaberite
+            <strong>Ažuriranje nakon isključivanja vozila</strong>.
+            Prema brošuri, zatim možete ugasiti i zaključati vozilo,
+            a instalacija će se nastaviti u pozadini.
+          </p>
+          <p class="note warning">
+            <strong>Važno:</strong> Ne uklanjajte USB dok se postupak u
+            potpunosti ne završi. Brošura upozorava da ažuriranje može
+            trajati i više sati. Po završetku instalacije multimedijalni
+            sistem će se restartovati.
+          </p>
+          <figure>
+            <img src="slike/navigacija/zavrseno.png"
+                 alt="Poruka na ekranu vozila da je ažuriranje završeno"
+                 loading="lazy">
+            <figcaption>Primer potvrde da je ažuriranje završeno.</figcaption>
+          </figure>
+        </article>
+
+        <p class="back"><a href="index.html">← Nazad na početnu stranicu</a></p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Hyundai Freak je nezavisan, nezvaničan projekat i nije zvanična Hyundai podrška.
+      Vodič je zasnovan na materijalu HUG-001, verzija 1.0; pre primene
+      proverite uputstva za svoje vozilo.
+    </div>
+  </footer>
+</body>
+</html>
